@@ -1,13 +1,14 @@
 import {GetMissionsResponse} from '@/types/mission/GetMissionsResponse';
-import {GetMissionsPayload} from '@/types/mission/GetMissionsPayload';
+import {GetMissionsParams} from '@/types/mission/GetMissionsParams';
 import axiosInstance from '@/config/axiosInstance';
 import {GetMissionsApiResponse} from '@/types/mission/GetMissionsApiResponse';
 import {MissionDetails} from '@/types/mission/MissionDetails';
-import {ApplyForMissionPayload} from '@/types/mission/ApplyForMissionPayload';
 import {MissionStatus} from "@/types/mission/MissionStatus";
+import {CreateMissionPayload} from "@/types/mission/CreateMissionPayload";
+import {UpdateMissionStatusPayload} from "@/types/mission/UpdateMissionStatusPayload";
 
 export const getMissions = async (
-    params?: GetMissionsPayload
+    params?: GetMissionsParams
 ): Promise<GetMissionsResponse> => {
 
     const urlParams = new URLSearchParams();
@@ -39,16 +40,8 @@ export const getMissions = async (
                 id: mission.id,
                 title: mission.title || '',
                 client: mission.client || '',
-                tjm: mission.tjm || '',
-                skills: mission.skills || [],
-                industry: mission.industry || '',
-                link: mission.link || '',
-                whatsApp: mission.whatsApp || '',
-                companyBio: mission.companyBio || '',
                 status: mission.status || MissionStatus.OPEN,
-                createdAt: mission.createdAt || new Date().toISOString(),
-                updatedAt: mission.updatedAt,
-                deletedAt: mission.deletedAt || null,
+                applications: mission.applications || 0,
             })),
         };
     } catch (error) {
@@ -65,13 +58,31 @@ export const getMissionById = async (id: string): Promise<MissionDetails> => {
     }
 };
 
-export const applyForMission = async (
-    payload: ApplyForMissionPayload
+export const createMission = async (
+    payload: CreateMissionPayload
 ): Promise<void> => {
     try {
-        await axiosInstance.post(`/applications/apply/${payload.missionId}`, {
-            note: payload.note,
+        await axiosInstance.post<void>('/missions', payload);
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const updateMissionStatus = async (
+    payload: UpdateMissionStatusPayload
+): Promise<void> => {
+    try {
+        await axiosInstance.patch<void>(`/missions/update/${payload.id}`, {
+            status: payload.status,
         });
+    } catch (error) {
+        throw error;
+    }
+};
+
+export const deleteMission = async (missionId: string): Promise<void> => {
+    try {
+        await axiosInstance.delete(`/missions/${missionId}`);
     } catch (error) {
         throw error;
     }

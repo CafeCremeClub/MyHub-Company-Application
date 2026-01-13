@@ -9,28 +9,29 @@ import ErrorBox from '@/components/dashboard/ErrorBox';
 import NoDataBox from '@/components/dashboard/NoDataBox';
 
 interface MissionDetailsPageContentProps {
-  id: string;
+    id: string;
 }
 
-const MissionDetailsPageContent = ({ id }: MissionDetailsPageContentProps) => {
-  const { isPending, isError, data: mission } = useGetMissionById(id);
+const MissionDetailsPageContent = ({id}: MissionDetailsPageContentProps) => {
+    const {isPending, isError, data: mission} = useGetMissionById(id);
 
-  return (
-    <div className="flex flex-col gap-8 w-full h-full">
-      {isPending ? (
-        <LoadingBox />
-      ) : isError ? (
-        <ErrorBox message="Une erreur est survenue lors du chargement de la mission. Veuillez réessayer plus tard." />
-      ) : mission ? (
-        <>
-          <MissionDetailsPageHeader mission={mission} />
-          <MissionDetailsPageData mission={mission} />
-        </>
-      ) : (
-        <NoDataBox message="Mission non trouvée." />
-      )}
-    </div>
-  );
+    return (
+        <div className="flex flex-col gap-8 w-full h-full">
+            {isPending ? (
+                <LoadingBox/>
+            ) : isError ? (
+                <ErrorBox
+                    message="Une erreur est survenue lors du chargement de la mission. Veuillez réessayer plus tard."/>
+            ) : mission ? (
+                <>
+                    <MissionDetailsPageHeader mission={mission}/>
+                    <MissionDetailsPageData mission={mission}/>
+                </>
+            ) : (
+                <NoDataBox message="Mission non trouvée."/>
+            )}
+        </div>
+    );
 };
 
 export default MissionDetailsPageContent;

@@ -1,4 +1,3 @@
-import {Industry} from '@/types/onboarding/Industry';
 import {MissionStatus} from '@/types/mission/MissionStatus';
 
 export interface GetMissionsApiResponse {
@@ -12,26 +11,7 @@ export interface GetMissionsApiResponse {
         version: number;
         title: string;
         client: string;
-        tjm: string;
-        skills: string[];
-        industry: Industry[];
-        link: string;
-        whatsApp: string;
-        companyBio: string;
+        applications: number;
         status: MissionStatus;
-        deletedAt: string | null;
-        /*props: {
-            id: string;
-            title: string;
-            client: string;
-            tjm: string;
-            skills: string[];
-            industry: Industry[];
-            link: string;
-            whatsApp: string;
-            companyBio: string;
-            status: MissionStatus;
-            deletedAt: string | null;
-        };*/
     }[];
 }
