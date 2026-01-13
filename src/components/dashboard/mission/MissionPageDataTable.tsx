@@ -6,7 +6,7 @@ import {useRouter} from "next/navigation";
 import {useDebounce} from "@/hooks/useDebounce";
 import useGetMissions from "@/hooks/mission/useGetMissions";
 import CustomInput from "@/components/custom/CustomInput";
-import {ArrowDown, Pen, Search, Trash2} from "lucide-react";
+import {ArrowDown, Eye, Pen, Search, Trash2, Users} from "lucide-react";
 import ErrorBox from "@/components/dashboard/ErrorBox";
 import {
     Table,
@@ -20,6 +20,11 @@ import {Badge} from '@/components/ui/badge';
 import {MissionStatus} from "@/types/mission/MissionStatus";
 import {FaCircle} from "react-icons/fa6";
 import CustomButton from "@/components/custom/CustomButton";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from '@/components/ui/tooltip';
 import NoDataBox from "@/components/dashboard/NoDataBox";
 import DeleteMissionAlertDialog from "@/components/dashboard/mission/DeleteMissionAlertDialog";
 import UpdateMissionStatusDialog from "@/components/dashboard/mission/UpdateMissionStatusDialog";
@@ -117,16 +122,11 @@ const MissionPageDataTable = () => {
                                     {missions.data.map((mission, index) => (
                                         <TableRow
                                             key={index}
-                                            className={`h-[4.5rem] cursor-pointer ${
+                                            className={`h-[4.5rem] ${
                                                 index < missions.data.length - 1
                                                     ? '!border-b border-b-[#EAECF0]'
                                                     : ''
                                             }`}
-                                            onClick={() =>
-                                                router.push(
-                                                    `/dashboard/mission/${mission.id}`
-                                                )
-                                            }
                                         >
                                             <TableCell className="font-medium text-[#101828] text-sm">
                                                 <div className="flex flex-col">
@@ -162,30 +162,80 @@ const MissionPageDataTable = () => {
                                             </TableCell>
                                             <TableCell>
                                                 <div className="flex items-center justify-center gap-2">
-                                                    <CustomButton
-                                                        className="size-10 bg-white border-white hover:bg-gray-100 shadow-none"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            e.preventDefault();
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <CustomButton
+                                                                className="size-10 bg-white border-white hover:bg-gray-100 shadow-none"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    e.preventDefault();
 
-                                                            setCurrentMission(mission);
-                                                            setIsDeleteDialogOpen(true);
-                                                        }}
-                                                    >
-                                                        <Trash2 className="flex-none text-[#94969C]"/>
-                                                    </CustomButton>
-                                                    <CustomButton
-                                                        className="size-10 bg-white border-white hover:bg-gray-100 shadow-none"
-                                                        onClick={(e) => {
-                                                            e.stopPropagation();
-                                                            e.preventDefault();
+                                                                    router.push(`/dashboard/mission/${mission.id}`);
+                                                                }}
+                                                            >
+                                                                <Eye className="flex-none text-[#94969C]"/>
+                                                            </CustomButton>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>Voir les détails</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <CustomButton
+                                                                className="size-10 bg-white border-white hover:bg-gray-100 shadow-none"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    e.preventDefault();
 
-                                                            setCurrentMission(mission);
-                                                            setIsUpdateStatusDialogOpen(true);
-                                                        }}
-                                                    >
-                                                        <Pen className="flex-none text-[#94969C]"/>
-                                                    </CustomButton>
+                                                                    router.push(`/dashboard/mission/${mission.id}/applications`);
+                                                                }}
+                                                            >
+                                                                <Users className="flex-none text-[#94969C]"/>
+                                                            </CustomButton>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>Voir les candidatures</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <CustomButton
+                                                                className="size-10 shadow-none"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    e.preventDefault();
+
+                                                                    setCurrentMission(mission);
+                                                                    setIsUpdateStatusDialogOpen(true);
+                                                                }}
+                                                            >
+                                                                <Pen className="flex-none text-white"/>
+                                                            </CustomButton>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>Modifier le statut</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <CustomButton
+                                                                className="size-10 bg-red-500 border-white hover:bg-red-600 shadow-none"
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    e.preventDefault();
+
+                                                                    setCurrentMission(mission);
+                                                                    setIsDeleteDialogOpen(true);
+                                                                }}
+                                                            >
+                                                                <Trash2 className="flex-none text-white"/>
+                                                            </CustomButton>
+                                                        </TooltipTrigger>
+                                                        <TooltipContent>
+                                                            <p>Supprimer</p>
+                                                        </TooltipContent>
+                                                    </Tooltip>
                                                 </div>
                                             </TableCell>
                                         </TableRow>
