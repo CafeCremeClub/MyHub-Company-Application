@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# webstrom
+/.idea
+
 # production
 /build
 
