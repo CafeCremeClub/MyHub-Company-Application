@@ -7,6 +7,7 @@ import {FiUser} from 'react-icons/fi';
 import {TbUsersPlus} from 'react-icons/tb';
 import Step from '@/components/auth/onboarding/Step';
 import {useSearchParams} from 'next/navigation';
+import {Euro} from "lucide-react";
 
 const steps = [
     {
@@ -22,6 +23,13 @@ const steps = [
         description:
             'Ajoute les informations de ton entreprise pour finaliser ton profil',
         icon: TbUsersPlus,
+    },
+    {
+        id: 3,
+        title: "Paiement",
+        description:
+            'Finalise ton inscription en ajoutant un moyen de paiement sécurisé',
+        icon: Euro,
     }
 ];
 

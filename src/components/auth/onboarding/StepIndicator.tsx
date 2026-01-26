@@ -8,7 +8,7 @@ const StepIndicator = () => {
     const stepParam = searchParams.get('step');
     const currentStep = stepParam ? parseInt(stepParam, 10) : 1;
 
-    const steps = [1, 2];
+    const steps = [1, 2, 3];
 
     return (
         <div className="flex items-center justify-center gap-4">

@@ -10,7 +10,11 @@ import useCreateSubscription from "@/hooks/payment/useCreateSubscription";
 import {toast} from "sonner";
 import {useQueryClient} from "@tanstack/react-query";
 
-const PaymentFormSection = () => {
+interface PaymentFormSectionProps {
+    onPaymentSuccess?: () => void;
+}
+
+const PaymentFormSection = ({onPaymentSuccess}: PaymentFormSectionProps) => {
 
     const stripe = useStripe();
     const elements = useElements();
@@ -81,6 +85,10 @@ const PaymentFormSection = () => {
                 exact: false,
                 refetchType: "all"
             });
+
+            if (onPaymentSuccess) {
+                onPaymentSuccess();
+            }
 
             toast.success('Abonnement créé avec succès', {
                 description: "Merci pour votre confiance ! Vous pouvez maintenant profiter de toutes les fonctionnalités premium.",

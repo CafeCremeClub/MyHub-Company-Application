@@ -5,14 +5,13 @@ import {TbUsersPlus} from 'react-icons/tb';
 import {Label} from '@/components/ui/label';
 import CustomInput from '@/components/custom/CustomInput';
 import CustomButton from '@/components/custom/CustomButton';
-import {useRouter} from 'next/navigation';
 import useOnboardingContext from '@/hooks/useOnboardingContext';
 import {useFormik} from 'formik';
 import * as yup from 'yup';
 import CustomErrorIndicator from '@/components/custom/CustomErrorIndicator';
 import useAddUserProfile from '@/hooks/onboarding/useAddUserProfile';
 import {toast} from 'sonner';
-import {deleteCookieByName} from '@/app/actions/deleteCookieByName';
+import {useRouter} from "next/navigation";
 
 const validationSchema = yup.object({
     name: yup.string().required('Le nom de l\'entreprise est requis'),
@@ -28,6 +27,15 @@ const OnboardingStepTwo = () => {
         setWebsite,
     } = useOnboardingContext();
     const {isPending, mutateAsync} = useAddUserProfile();
+
+    const handleNavigateToStepThree = () => {
+        const nextStep = 3;
+
+        // update URL param
+        const url = new URL(window.location.href);
+        url.searchParams.set('step', nextStep.toString());
+        router.push(url.toString());
+    };
 
     const formik = useFormik({
         initialValues: {
@@ -45,9 +53,6 @@ const OnboardingStepTwo = () => {
                 setName(values.name);
                 setWebsite(values.website);
 
-                await deleteCookieByName('should-complete-profile-info');
-                await deleteCookieByName('should-complete-onboarding');
-
                 toast.success('Informations enregistrées', {
                     description:
                         'Vos informations de profil ont été ajoutées avec succès.',
@@ -55,8 +60,7 @@ const OnboardingStepTwo = () => {
                     className: '!bg-[#CBF5E5] !text-[#176448] !border !border-[#CBF5E5]',
                     descriptionClassName: '!text-[#176448] !text-xs',
                 });
-
-                router.push('/dashboard');
+                handleNavigateToStepThree();
             } catch (error) {
                 console.log(error);
                 toast.error('Échec de l\'ajout des informations de profil', {
@@ -139,7 +143,7 @@ const OnboardingStepTwo = () => {
                         disabled={isPending}
                         isLoading={isPending}
                     >
-                        Je rejoins le Hub
+                        Continuer
                     </CustomButton>
                 </div>
             </form>

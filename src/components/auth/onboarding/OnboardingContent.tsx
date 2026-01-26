@@ -7,6 +7,7 @@ import OnboardingStepOne from '@/components/auth/onboarding/OnboardingStepOne';
 import OnboardingStepTwo from '@/components/auth/onboarding/OnboardingStepTwo';
 import Image from 'next/image';
 import {bgPatternDecorative} from "../../../../public";
+import OnboardingStepThree from "@/components/auth/onboarding/OnboardingStepThree";
 
 const OnboardingContent = () => {
     const router = useRouter();
@@ -33,6 +34,7 @@ const OnboardingContent = () => {
             />
             {step === 1 ? <OnboardingStepOne/> : null}
             {step === 2 ? <OnboardingStepTwo/> : null}
+            {step === 3 ? <OnboardingStepThree/> : null}
             <StepIndicator/>
         </div>
     );
