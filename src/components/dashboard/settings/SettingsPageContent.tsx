@@ -5,6 +5,7 @@ import {useSearchParams} from 'next/navigation';
 import SettingsTabs from '@/components/dashboard/settings/SettingsTabs';
 import {SettingTabsKey} from '@/types/settings/SettingTabsKey';
 import SettingsProfileContent from "@/components/dashboard/settings/SettingsProfileContent";
+import SettingsPaymentContent from "@/components/dashboard/settings/SettingsPaymentContent";
 
 const SettingsPageContent = () => {
     const searchParams = useSearchParams();
@@ -23,6 +24,7 @@ const SettingsPageContent = () => {
 
             <div className="h-full">
                 {currentTab === 'profile' ? <SettingsProfileContent/> : null}
+                {currentTab === 'payment' ? <SettingsPaymentContent/> : null}
             </div>
         </div>
     );

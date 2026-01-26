@@ -68,6 +68,7 @@ const CancelSubscriptionAlertDialog = ({isOpen, onClose}: CancelSubscriptionAler
                 <AlertDialogFooter>
                     <CustomButton
                         className="bg-white border border-gray-200 shadow-none text-secondary-foreground hover:bg-gray-100"
+                        onClick={onClose}
                     >
                         Annuler
                     </CustomButton>

@@ -8,20 +8,26 @@ const SettingsPaymentContent = () => {
     const {data, isPending, isError} = useGetCurrentSubscription();
 
     if (isPending) {
-        return <SettingsPaymentContentSkeleton/>;
+        return (
+            <div className="flex justify-center items-center gap-6">
+                <SettingsPaymentContentSkeleton/>
+            </div>
+        );
     }
 
     if (isError || !data) {
         return (
-            <div className="w-full max-w-xl">
-                <h3 className="text-lg font-semibold mb-3">Gérer le mode de paiement</h3>
-                <PaymentFormSection/>
+            <div className="flex justify-center items-center gap-6">
+                <div className="w-full max-w-xl">
+                    <h3 className="text-lg font-semibold mb-3">Gérer le mode de paiement</h3>
+                    <PaymentFormSection/>
+                </div>
             </div>
         );
     }
 
     return (
-        <div className="flex flex-col gap-6">
+        <div className="flex justify-center items-center gap-6">
             {
                 data ? (
                     <SubscriptionCard subscription={data}/>

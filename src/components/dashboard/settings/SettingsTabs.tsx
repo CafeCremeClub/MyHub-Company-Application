@@ -9,6 +9,10 @@ const TABS: SettingTabs[] = [
     {
         key: 'profile',
         label: 'Profil',
+    },
+    {
+        key: 'payment',
+        label: 'Paiement',
     }
 ];
 
