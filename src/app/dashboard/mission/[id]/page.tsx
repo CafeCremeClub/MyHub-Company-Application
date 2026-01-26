@@ -1,5 +1,6 @@
 import React, {use} from 'react';
 import MissionDetailsPageContent from '@/components/dashboard/mission/MissionDetailsPageContent';
+import SubscriptionLockWrapper from "@/components/dashboard/SubscriptionLockWrapper";
 
 interface MissionDetailsPageProps {
     params: Promise<{
@@ -10,7 +11,11 @@ interface MissionDetailsPageProps {
 const MissionDetailsPage = ({params}: MissionDetailsPageProps) => {
     const {id} = use(params);
 
-    return <MissionDetailsPageContent id={id}/>;
+    return (
+        <SubscriptionLockWrapper>
+            <MissionDetailsPageContent id={id}/>
+        </SubscriptionLockWrapper>
+    );
 };
 
 export default MissionDetailsPage;
