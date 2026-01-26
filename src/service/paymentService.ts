@@ -26,3 +26,11 @@ export const createSubscription = async (): Promise<void> => {
         throw error;
     }
 }
+
+export const cancelSubscription = async (): Promise<void> => {
+    try {
+        await axiosInstance.patch("/subscriptions/cancel");
+    } catch (error) {
+        throw error;
+    }
+}

@@ -8,12 +8,14 @@ import {CreditCard} from "lucide-react";
 import useAddPaymentMethod from "@/hooks/payment/useAddPaymentMethod";
 import useCreateSubscription from "@/hooks/payment/useCreateSubscription";
 import {toast} from "sonner";
+import {useQueryClient} from "@tanstack/react-query";
 
 const PaymentFormSection = () => {
 
     const stripe = useStripe();
     const elements = useElements();
 
+    const queryClient = useQueryClient();
     const {
         isPending: isAddingPaymentMethod,
         mutateAsync: addPaymentMethodAsync
@@ -73,6 +75,12 @@ const PaymentFormSection = () => {
             await addPaymentMethodAsync({paymentMethodId: paymentMethod.id});
             // After successfully adding the payment method on the server, create the subscription
             await createSubscriptionAsync();
+
+            await queryClient.invalidateQueries({
+                queryKey: ['current-subscription'],
+                exact: false,
+                refetchType: "all"
+            });
 
             toast.success('Abonnement créé avec succès', {
                 description: "Merci pour votre confiance ! Vous pouvez maintenant profiter de toutes les fonctionnalités premium.",

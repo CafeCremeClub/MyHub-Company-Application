@@ -69,129 +69,131 @@ const UpdateProfileForm = ({data}: UpdateProfileFormProps) => {
     });
 
     return (
-        <form className="flex flex-col gap-6 pb-6" onSubmit={formik.handleSubmit}>
-            <div className="flex flex-col gap-1">
-                <p className="font-semibold text-lg text-[#101828]">Profil</p>
-                <p className="text-sm text-[#475467]">
-                    Veuillez renseigner vos informations personnelles.
-                </p>
-            </div>
-            <hr/>
-
-            <div className="flex flex-col gap-5">
-                <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
-                    <Label htmlFor="firstname" className="md:w-96">
-                        Prénom
-                    </Label>
-                    <div className="col-span-2">
-                        <CustomInput
-                            id="firstname"
-                            name="firstname"
-                            className="w-full"
-                            value={formik.values.firstname}
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
-                            isError={
-                                formik.touched.firstname &&
-                                formik.errors.firstname !== undefined
-                            }
-                        />
-                        {formik.touched.firstname && formik.errors.firstname && (
-                            <CustomErrorIndicator message={formik.errors.firstname}/>
-                        )}
-                    </div>
+        <div className="space-y-6">
+            <form className="flex flex-col gap-6 pb-6" onSubmit={formik.handleSubmit}>
+                <div className="flex flex-col gap-1">
+                    <p className="font-semibold text-lg text-[#101828]">Profil</p>
+                    <p className="text-sm text-[#475467]">
+                        Veuillez renseigner vos informations personnelles.
+                    </p>
                 </div>
-                <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
-                    <Label htmlFor="lastname" className="md:w-96">
-                        NOM
-                    </Label>
-                    <div className="col-span-2">
-                        <CustomInput
-                            id="lastname"
-                            name="lastname"
-                            className="w-full"
-                            value={formik.values.lastname}
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
-                            isError={
-                                formik.touched.lastname && formik.errors.lastname !== undefined
-                            }
-                        />
-                        {formik.touched.lastname && formik.errors.lastname && (
-                            <CustomErrorIndicator message={formik.errors.lastname}/>
-                        )}
+                <hr/>
+
+                <div className="flex flex-col gap-5">
+                    <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
+                        <Label htmlFor="firstname" className="md:w-96">
+                            Prénom
+                        </Label>
+                        <div className="col-span-2">
+                            <CustomInput
+                                id="firstname"
+                                name="firstname"
+                                className="w-full"
+                                value={formik.values.firstname}
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                isError={
+                                    formik.touched.firstname &&
+                                    formik.errors.firstname !== undefined
+                                }
+                            />
+                            {formik.touched.firstname && formik.errors.firstname && (
+                                <CustomErrorIndicator message={formik.errors.firstname}/>
+                            )}
+                        </div>
+                    </div>
+                    <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
+                        <Label htmlFor="lastname" className="md:w-96">
+                            NOM
+                        </Label>
+                        <div className="col-span-2">
+                            <CustomInput
+                                id="lastname"
+                                name="lastname"
+                                className="w-full"
+                                value={formik.values.lastname}
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                isError={
+                                    formik.touched.lastname && formik.errors.lastname !== undefined
+                                }
+                            />
+                            {formik.touched.lastname && formik.errors.lastname && (
+                                <CustomErrorIndicator message={formik.errors.lastname}/>
+                            )}
+                        </div>
+                    </div>
+
+                    <hr/>
+
+                    <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
+                        <Label htmlFor="name" className="md:w-96">
+                            Nom d&#39;entreprise
+                        </Label>
+                        <div className="col-span-2">
+                            <CustomInput
+                                id="name"
+                                name="name"
+                                className="w-full"
+                                value={formik.values.name}
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                isError={
+                                    formik.touched.name && formik.errors.name !== undefined
+                                }
+                            />
+                            {formik.touched.name && formik.errors.name && (
+                                <CustomErrorIndicator message={formik.errors.name}/>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
+                        <Label htmlFor="website" className="md:w-96">
+                            Site web
+                        </Label>
+                        <div className="col-span-2">
+                            <CustomInput
+                                id="website"
+                                name="website"
+                                className="w-full"
+                                value={formik.values.website}
+                                onChange={formik.handleChange}
+                                onBlur={formik.handleBlur}
+                                isError={
+                                    formik.touched.website && formik.errors.website !== undefined
+                                }
+                            />
+                            {formik.touched.website && formik.errors.website && (
+                                <CustomErrorIndicator message={formik.errors.website}/>
+                            )}
+                        </div>
                     </div>
                 </div>
 
                 <hr/>
-
-                <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
-                    <Label htmlFor="name" className="md:w-96">
-                        Nom d&#39;entreprise
-                    </Label>
-                    <div className="col-span-2">
-                        <CustomInput
-                            id="name"
-                            name="name"
-                            className="w-full"
-                            value={formik.values.name}
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
-                            isError={
-                                formik.touched.name && formik.errors.name !== undefined
-                            }
-                        />
-                        {formik.touched.name && formik.errors.name && (
-                            <CustomErrorIndicator message={formik.errors.name}/>
-                        )}
-                    </div>
+                <div className="flex justify-end items-center w-full gap-3">
+                    <CustomButton
+                        type="button"
+                        className="bg-white border border-[#D0D5DD] text-[#344054] hover:bg-gray-100"
+                        onClick={() => formik.resetForm()}
+                    >
+                        Annuler
+                    </CustomButton>
+                    <CustomButton
+                        type="submit"
+                        disabled={updateIsPending}
+                        isLoading={updateIsPending}
+                        className="min-w-32"
+                    >
+                        Enregistrer
+                    </CustomButton>
                 </div>
-
-                <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
-                    <Label htmlFor="website" className="md:w-96">
-                        Site web
-                    </Label>
-                    <div className="col-span-2">
-                        <CustomInput
-                            id="website"
-                            name="website"
-                            className="w-full"
-                            value={formik.values.website}
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
-                            isError={
-                                formik.touched.website && formik.errors.website !== undefined
-                            }
-                        />
-                        {formik.touched.website && formik.errors.website && (
-                            <CustomErrorIndicator message={formik.errors.website}/>
-                        )}
-                    </div>
-                </div>
-            </div>
-
-            <hr/>
-            <div className="flex justify-end items-center w-full gap-3">
-                <CustomButton
-                    type="button"
-                    className="bg-white border border-[#D0D5DD] text-[#344054] hover:bg-gray-100"
-                    onClick={() => formik.resetForm()}
-                >
-                    Annuler
-                </CustomButton>
-                <CustomButton
-                    type="submit"
-                    disabled={updateIsPending}
-                    isLoading={updateIsPending}
-                    className="min-w-32"
-                >
-                    Enregistrer
-                </CustomButton>
-            </div>
+            </form>
 
             <hr/>
             <SettingsPaymentContent/>
-        </form>
+        </div>
     );
 };
 
