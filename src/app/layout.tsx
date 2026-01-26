@@ -4,6 +4,7 @@ import "./globals.css";
 import OnboardingContextProvider from "@/context/OnboardingContext";
 import ReactQueryProvider from "@/context/ReactQueryContext";
 import {Toaster} from "@/components/ui/sonner";
+import StripeContext from "@/context/StripeContext";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -36,7 +37,11 @@ export default function RootLayout({
             className={`${geistSans.variable} ${geistMono.variable} ${bricolageGrotesque.variable} antialiased`}
         >
         <ReactQueryProvider>
-            <OnboardingContextProvider>{children}</OnboardingContextProvider>
+            <StripeContext>
+                <OnboardingContextProvider>
+                    {children}
+                </OnboardingContextProvider>
+            </StripeContext>
         </ReactQueryProvider>
         <Toaster/>
         </body>

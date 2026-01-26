@@ -9,6 +9,7 @@ import {toast} from 'sonner';
 import {useQueryClient} from '@tanstack/react-query';
 import useUpdateProfile from '@/hooks/auth/useUpdateProfile';
 import * as Yup from 'yup';
+import SettingsPaymentContent from "@/components/dashboard/settings/SettingsPaymentContent";
 
 const validationSchema = Yup.object({
     firstname: Yup.string().required('Le prénom est requis'),
@@ -170,7 +171,6 @@ const UpdateProfileForm = ({data}: UpdateProfileFormProps) => {
             </div>
 
             <hr/>
-
             <div className="flex justify-end items-center w-full gap-3">
                 <CustomButton
                     type="button"
@@ -188,6 +188,9 @@ const UpdateProfileForm = ({data}: UpdateProfileFormProps) => {
                     Enregistrer
                 </CustomButton>
             </div>
+
+            <hr/>
+            <SettingsPaymentContent/>
         </form>
     );
 };
