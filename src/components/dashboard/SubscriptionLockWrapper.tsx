@@ -6,6 +6,8 @@ import CustomButton from "@/components/custom/CustomButton";
 import {cn} from "@/lib/utils";
 import {Wallet} from "lucide-react";
 import {useRouter} from "next/navigation";
+import NoDataBox from "@/components/dashboard/NoDataBox";
+import MissionPageHeader from "@/components/dashboard/mission/MissionPageHeader";
 
 interface SubscriptionLockWrapperProps {
     children: React.ReactNode;
@@ -20,26 +22,41 @@ const SubscriptionLockWrapper = ({children}: SubscriptionLockWrapperProps) => {
         return router.push("/dashboard/settings?tab=payment");
     }
 
-    return (
-        <div className="relative w-full h-full">
+    if (isError) {
+        return (
+            <div className="relative w-full h-full">
 
-            {isError && (
-                <CustomButton
-                    icon={<Wallet/>}
-                    className="absolute top-1/2 left-1/2
+                {isError && (
+                    <CustomButton
+                        icon={<Wallet/>}
+                        className="absolute top-1/2 left-1/2
                                -translate-x-1/2 -translate-y-1/2
                                z-50"
-                    onClick={handleSubscribeClick}
-                >
-                    Souscrire pour débloquer les missions
-                </CustomButton>
-            )}
-
-            <div
-                className={cn(
-                    "w-full h-full",
-                    isError && "opacity-80 pointer-events-none select-none blur-xs"
+                        onClick={handleSubscribeClick}
+                    >
+                        Souscrire pour débloquer les missions
+                    </CustomButton>
                 )}
+
+                <div
+                    className={cn(
+                        "w-full h-full",
+                        isError && "opacity-80 pointer-events-none select-none blur-xs"
+                    )}
+                >
+                    <div className="flex flex-col gap-8 w-full h-full">
+                        <MissionPageHeader/>
+                        <NoDataBox message="Aucune mission disponible pour le moment."/>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    return (
+        <div className="relative w-full h-full">
+            <div
+                className={cn("w-full h-full")}
             >
                 {children}
             </div>
