@@ -8,7 +8,8 @@ const useGetCurrentSubscription = () => {
         queryFn: getCurrentSubscription,
         retry: 0,
         refetchOnMount: false,
-        refetchInterval: false
+        refetchInterval: false,
+        refetchOnWindowFocus: false,
     })
 
 }
