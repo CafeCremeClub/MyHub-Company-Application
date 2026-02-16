@@ -3,4 +3,5 @@ export interface UpdateProfilePayload {
     lastname?: string;
     name?: string;
     website?: string;
+    address?: string;
 }

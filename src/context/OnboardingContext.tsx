@@ -15,6 +15,8 @@ interface OnboardingContextProps {
     setName: Dispatch<SetStateAction<string>>;
     website: string;
     setWebsite: Dispatch<SetStateAction<string>>;
+    address: string;
+    setAddress: Dispatch<SetStateAction<string>>;
 }
 
 export const OnboardingContext = createContext<
@@ -26,6 +28,7 @@ const OnboardingContextProvider: FC<{ children: ReactNode }> = ({
                                                                 }) => {
     const [name, setName] = useState<string>('');
     const [website, setWebsite] = useState<string>('');
+    const [address, setAddress] = useState<string>('');
 
     const value = useMemo(
         () => ({
@@ -33,10 +36,13 @@ const OnboardingContextProvider: FC<{ children: ReactNode }> = ({
             setName,
             website,
             setWebsite,
+            address,
+            setAddress,
         }),
         [
             name,
             website,
+            address,
         ]
     );
 

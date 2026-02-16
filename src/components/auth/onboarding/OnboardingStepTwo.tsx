@@ -12,10 +12,12 @@ import CustomErrorIndicator from '@/components/custom/CustomErrorIndicator';
 import useAddUserProfile from '@/hooks/onboarding/useAddUserProfile';
 import {toast} from 'sonner';
 import {useRouter} from "next/navigation";
+import * as Yup from "yup";
 
 const validationSchema = yup.object({
     name: yup.string().required('Le nom de l\'entreprise est requis'),
     website: yup.string().required('Le site web est requis').url('Veuillez entrer une URL valide'),
+    address: Yup.string().required('L\'adresse est requise')
 });
 
 const OnboardingStepTwo = () => {
@@ -25,6 +27,8 @@ const OnboardingStepTwo = () => {
         setName,
         website,
         setWebsite,
+        address,
+        setAddress
     } = useOnboardingContext();
     const {isPending, mutateAsync} = useAddUserProfile();
 
@@ -41,6 +45,7 @@ const OnboardingStepTwo = () => {
         initialValues: {
             name: name || '',
             website: website || '',
+            address: address || '',
         },
         validationSchema,
         onSubmit: async (values) => {
@@ -48,10 +53,12 @@ const OnboardingStepTwo = () => {
                 await mutateAsync({
                     name: values.name,
                     website: values.website,
+                    address: values.address,
                 });
 
                 setName(values.name);
                 setWebsite(values.website);
+                setAddress(values.address);
 
                 toast.success('Informations enregistrées', {
                     description:
@@ -134,6 +141,31 @@ const OnboardingStepTwo = () => {
                             <CustomErrorIndicator message={formik.errors.website}/>
                         )}
                     </div>
+
+                    <div className="flex flex-col gap-1.5">
+                        <Label
+                            htmlFor="address"
+                            className="text-[#344054] text-sm font-medium"
+                        >
+                            Adresse
+                        </Label>
+                        <CustomInput
+                            id="address"
+                            name="address"
+                            className="w-full"
+                            value={formik.values.address}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            placeholder="Ex : 123 Rue de Paris, 75001 Paris"
+                            isError={
+                                formik.touched.address && formik.errors.address !== undefined
+                            }
+                        />
+                        {formik.touched.address && formik.errors.address && (
+                            <CustomErrorIndicator message={formik.errors.address}/>
+                        )}
+                    </div>
+
                 </div>
 
                 <div className="flex flex-col gap-0.5">

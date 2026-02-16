@@ -8,7 +8,7 @@ interface MissionTablePaginationControlsProps {
     onPageChange: (page: number) => void;
 }
 
-const MissionsTablePaginationControls = ({
+const PaginationControls = ({
                                              currentPage,
                                              totalCount,
                                              perPage,
@@ -98,4 +98,4 @@ const MissionsTablePaginationControls = ({
     );
 };
 
-export default MissionsTablePaginationControls;
+export default PaginationControls;

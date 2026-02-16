@@ -6,6 +6,7 @@ import SettingsTabs from '@/components/dashboard/settings/SettingsTabs';
 import {SettingTabsKey} from '@/types/settings/SettingTabsKey';
 import SettingsProfileContent from "@/components/dashboard/settings/SettingsProfileContent";
 import SettingsPaymentContent from "@/components/dashboard/settings/SettingsPaymentContent";
+import SettingsInvoicesContent from "@/components/dashboard/settings/SettingsInvoicesContent";
 
 const SettingsPageContent = () => {
     const searchParams = useSearchParams();
@@ -25,6 +26,7 @@ const SettingsPageContent = () => {
             <div className="h-full">
                 {currentTab === 'profile' ? <SettingsProfileContent/> : null}
                 {currentTab === 'payment' ? <SettingsPaymentContent/> : null}
+                {currentTab === 'invoices' ? <SettingsInvoicesContent/> : null}
             </div>
         </div>
     );

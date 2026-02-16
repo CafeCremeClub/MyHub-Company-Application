@@ -27,7 +27,7 @@ const SettingsPaymentContent = () => {
     }
 
     return (
-        <div className="flex justify-center items-center gap-6">
+        <div className="flex justify-center items-center gap-6 h-full">
             {
                 data ? (
                     <SubscriptionCard subscription={data}/>

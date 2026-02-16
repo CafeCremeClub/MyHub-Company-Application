@@ -13,6 +13,10 @@ const TABS: SettingTabs[] = [
     {
         key: 'payment',
         label: 'Paiement',
+    },
+    {
+        key: 'invoices',
+        label: 'Factures',
     }
 ];
 
