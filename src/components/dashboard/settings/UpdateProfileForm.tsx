@@ -17,7 +17,7 @@ const validationSchema = Yup.object({
     website: Yup.string()
         .required('Le site web est requis')
         .url('Veuillez entrer une URL valide'),
-
+    address: Yup.string().required('L\'adresse est requise')
 });
 
 interface UpdateProfileFormProps {
@@ -36,6 +36,7 @@ const UpdateProfileForm = ({data}: UpdateProfileFormProps) => {
             lastname: data?.lastname || '',
             name: data?.name || '',
             website: data?.website || '',
+            address: data?.address || '',
         },
         validationSchema,
         onSubmit: async (values) => {
@@ -164,6 +165,28 @@ const UpdateProfileForm = ({data}: UpdateProfileFormProps) => {
                         />
                         {formik.touched.website && formik.errors.website && (
                             <CustomErrorIndicator message={formik.errors.website}/>
+                        )}
+                    </div>
+                </div>
+
+                <div className="grid lg:grid-cols-4 gap-1.5 lg:gap-8">
+                    <Label htmlFor="address" className="md:w-96">
+                        Adresse
+                    </Label>
+                    <div className="col-span-2">
+                        <CustomInput
+                            id="address"
+                            name="address"
+                            className="w-full"
+                            value={formik.values.address}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            isError={
+                                formik.touched.address && formik.errors.address !== undefined
+                            }
+                        />
+                        {formik.touched.address && formik.errors.address && (
+                            <CustomErrorIndicator message={formik.errors.address}/>
                         )}
                     </div>
                 </div>

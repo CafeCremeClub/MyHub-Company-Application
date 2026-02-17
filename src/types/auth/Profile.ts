@@ -6,4 +6,5 @@ export interface Profile {
     lastname: string;
     name: string;
     website: string;
+    address: string | null;
 }

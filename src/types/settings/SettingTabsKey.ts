@@ -1,1 +1,1 @@
-export type SettingTabsKey = 'profile' | 'payment'
+export type SettingTabsKey = 'profile' | 'payment' | 'invoices'

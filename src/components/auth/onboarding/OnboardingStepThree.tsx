@@ -4,7 +4,6 @@ import React from 'react';
 import {Euro} from "lucide-react";
 import PaymentFormSection from "@/components/dashboard/settings/PaymentFormSection";
 import {useRouter} from "next/navigation";
-import {toast} from "sonner";
 import {deleteCookieByName} from "@/app/actions/deleteCookieByName";
 
 const OnboardingStepThree = () => {

@@ -29,7 +29,7 @@ import NoDataBox from "@/components/dashboard/NoDataBox";
 import DeleteMissionAlertDialog from "@/components/dashboard/mission/DeleteMissionAlertDialog";
 import UpdateMissionStatusDialog from "@/components/dashboard/mission/UpdateMissionStatusDialog";
 import MissionsSkeletonTable from "@/components/dashboard/mission/MissionsSkeletonTable";
-import MissionsTablePaginationControls from "@/components/dashboard/mission/MissionsTablePaginationControls";
+import PaginationControls from "@/components/dashboard/PaginationControls";
 
 const MissionPageDataTable = () => {
     const [search, setSearch] = useState<string>('');
@@ -247,7 +247,7 @@ const MissionPageDataTable = () => {
                         )}
 
                         {missions ? (
-                            <MissionsTablePaginationControls
+                            <PaginationControls
                                 currentPage={missions.page}
                                 totalCount={missions.count}
                                 perPage={missions.perPage}
